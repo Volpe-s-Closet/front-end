@@ -4,9 +4,12 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   app: {
     head: {
-      // Brand monogram, used by both the regular shop and "Modo simple".
+      // Brand monogram (cropped from public/simple-mode/logo-monograma.webp),
+      // used by both the regular shop and "Modo simple".
       link: [
-        { rel: 'icon', type: 'image/webp', href: '/simple-mode/logo-monograma.webp' }
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
+        { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }
       ]
     }
   },
