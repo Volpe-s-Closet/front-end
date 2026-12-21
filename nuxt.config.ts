@@ -108,11 +108,8 @@ export default defineNuxtConfig({
     }
   },
 
-  nitro: {
-    prerender: {
-      routes: ['/']
-    }
-  },
+  // "/" is no longer prerendered: "Modo simple" is toggled from WordPress at
+  // runtime, so the home page is rendered per request to pick up the change.
 
   ssr: true // This is needed for proper pre-render without losing SEO benefits
 })

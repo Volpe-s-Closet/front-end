@@ -327,7 +327,21 @@ The integration uses these WordPress REST API endpoints:
 - `pages/blog/category/[slug].vue` - Category-filtered blog posts
 - Updated navigation in `AppHeader.vue` and `MobileSidebar.vue`
 
-## 8. Testing the Setup
+## 8. Volpe's Closet Plugin ("Modo simple")
+The `wordpress-plugin/volpes-closet` folder contains a small plugin that controls front-end settings from the WordPress admin. Right now it only manages **Modo simple**: when it is on, the whole site shows a single landing page (catalogs, "Haz tu pedido" button, delivery info) and every other route redirects to `/`. The shop is left as it is and comes back when the mode is turned off. The mode is **off by default**.
+### Install
+1. Zip the folder: `cd wordpress-plugin && zip -r volpes-closet.zip volpes-closet`
+2. In WordPress go to **Plugins > Add New > Upload Plugin**, upload the zip and activate it
+3. Go to **Settings > Volpe's Closet**
+### Settings
+- **Activar el modo simple**: turns the mode on or off
+- **Catálogo de joyería / Catálogo de bolsos**: URL of each catalog PDF (use "Elegir de la biblioteca" to pick a PDF uploaded to the Media Library). Empty means the button is hidden
+- **Enlace de «Haz tu pedido»**: defaults to the WhatsApp Business link. Empty means the button is hidden
+### How the front-end reads it
+- WordPress exposes `GET /wp-json/volpes-closet/v1/settings` (public, read-only)
+- Nuxt reads it through `GET /api/wordpress/site-settings`, cached for 60 seconds, so changes take up to a minute to show
+- If the plugin is missing or WordPress is unreachable, the front-end falls back to the normal shop
+## 9. Testing the Setup
 
 ### Test WooCommerce API
 You can test your WooCommerce API using curl:
@@ -379,7 +393,7 @@ curl -X GET \
 curl -X GET 'https://your-frontend-domain.com/api/woocommerce/products/123/purchase-status?customer_id=456'
 ```
 
-## 9. Optional Enhancements
+## 10. Optional Enhancements
 
 ### Custom Product Fields
 If you need custom product fields, consider using:
@@ -398,7 +412,7 @@ If you need custom product fields, consider using:
 - Configure product schema markup
 - Set up proper URL structures
 
-## 10. Troubleshooting
+## 11. Troubleshooting
 
 ### Common Issues
 

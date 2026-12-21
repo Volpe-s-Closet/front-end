@@ -1114,5 +1114,31 @@
     "paymentInvalidCvv": "Invalid security code. Please check your CVV and try again.",
     "paymentSuccess": "Payment processed successfully.",
     "paymentFailed": "Payment processing failed. Please try again."
+  },
+  "simpleMode": {
+    "title": "Volpe’s Closet | Jewellery and handbag catalogues",
+    "metaDescription": "Discover Volpe’s Closet jewellery and handbag catalogues. A 100% online shop in Santa Cruz de Tenerife, shipping all over Spain.",
+    "logoAlt": "Volpe’s Closet — Handbags and accessories",
+    "slogan": "Your everyday luxury at an indulgence price",
+    "shipsToSpain": "Shipping all over Spain",
+    "catalogs": {
+      "title": "Available product catalogues",
+      "navLabel": "Product catalogues",
+      "jewelry": "Jewellery catalogue",
+      "bags": "Handbag catalogue"
+    },
+    "order": "Place your order",
+    "delivery": {
+      "title": "Delivery and shipping",
+      "intro": "We are a 100% online shop. We are based in Santa Cruz de Tenerife and have several pick-up points.",
+      "pickupTitle": "Pick-up points",
+      "pickupNote": "Depending on the time and which one suits you best, we can work something out.",
+      "shippingTitle": "Shipping",
+      "shippingIntro": "We also ship all over Spain.",
+      "certified": "Tracked shipping",
+      "freeShippingLabel": "Free shipping offer",
+      "freeShipping": "Free shipping",
+      "freeShippingCondition": "On orders over 50 €."
+    }
   }
 }
