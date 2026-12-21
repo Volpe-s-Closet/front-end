@@ -5,7 +5,8 @@ const DEFAULT_SETTINGS = {
   simpleMode: {
     enabled: false,
     catalogs: { jewelry: '', bags: '' },
-    orderUrl: ''
+    orderUrl: '',
+    languages: {}
   }
 }
 
@@ -21,6 +22,28 @@ function safeUrl(value) {
   }
 }
 
+function normalizeLinks(links) {
+  return {
+    catalogs: {
+      jewelry: safeUrl(links?.catalogs?.jewelry),
+      bags: safeUrl(links?.catalogs?.bags)
+    },
+    orderUrl: safeUrl(links?.order_url)
+  }
+}
+
+// Per-language links ("en", "it", ...). Empty values mean "use the main
+// (Spanish) link" and are resolved on the client by useSiteSettings().
+function normalizeLanguages(languages) {
+  if (!languages || typeof languages !== 'object' || Array.isArray(languages)) return {}
+
+  return Object.fromEntries(
+    Object.entries(languages)
+      .filter(([code]) => /^[a-z]{2}$/.test(code))
+      .map(([code, links]) => [code, normalizeLinks(links)])
+  )
+}
+
 // Cached for 60s so every page render doesn't hit WordPress. Errors are not
 // cached, so a WordPress outage doesn't pin the fallback for a full minute.
 const fetchSiteSettings = defineCachedFunction(async (siteUrl) => {
@@ -32,11 +55,8 @@ const fetchSiteSettings = defineCachedFunction(async (siteUrl) => {
   return {
     simpleMode: {
       enabled: simpleMode.enabled === true,
-      catalogs: {
-        jewelry: safeUrl(simpleMode.catalogs?.jewelry),
-        bags: safeUrl(simpleMode.catalogs?.bags)
-      },
-      orderUrl: safeUrl(simpleMode.order_url)
+      ...normalizeLinks(simpleMode),
+      languages: normalizeLanguages(simpleMode.languages)
     }
   }
 }, {

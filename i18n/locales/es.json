@@ -1116,7 +1116,7 @@
     "paymentFailed": "El procesamiento del pago falló. Inténtalo de nuevo."
   },
   "simpleMode": {
-    "title": "Volpe’s Closet | Catálogos de joyería y bolsos",
+    "title": "Volpe’s Closet {'|'} Catálogos de joyería y bolsos",
     "metaDescription": "Descubre los catálogos de joyería y bolsos de Volpe’s Closet. Tienda 100% online en Santa Cruz de Tenerife, con envíos a toda España.",
     "logoAlt": "Volpe’s Closet — Bolsos y complementos",
     "slogan": "Tu lujo de cada día a precio de capricho",
@@ -1136,6 +1136,7 @@
       "shippingTitle": "Envíos",
       "shippingIntro": "También trabajamos con envíos a toda España.",
       "certified": "Envío certificado",
+      "certifiedPrice": "6 €",
       "freeShippingLabel": "Promoción de envío gratuito",
       "freeShipping": "Envío gratis",
       "freeShippingCondition": "Para pedidos de más de 50 €."

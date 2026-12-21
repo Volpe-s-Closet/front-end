@@ -10,15 +10,32 @@ export const useSiteSettings = () => {
   const simpleMode = computed(() => settings.value?.simpleMode || {
     enabled: false,
     catalogs: { jewelry: '', bags: '' },
-    orderUrl: ''
+    orderUrl: '',
+    languages: {}
   })
 
   const isSimpleMode = computed(() => simpleMode.value.enabled === true)
+
+  // Links for a locale; any link left empty for that language falls back to
+  // the main (Spanish) one.
+  const getSimpleModeLinks = (locale) => {
+    const main = simpleMode.value
+    const translated = main.languages?.[locale] || {}
+
+    return {
+      catalogs: {
+        jewelry: translated.catalogs?.jewelry || main.catalogs?.jewelry || '',
+        bags: translated.catalogs?.bags || main.catalogs?.bags || ''
+      },
+      orderUrl: translated.orderUrl || main.orderUrl || ''
+    }
+  }
 
   return {
     settings: readonly(settings),
     simpleMode,
     isSimpleMode,
+    getSimpleModeLinks,
     fetchSiteSettings
   }
 }

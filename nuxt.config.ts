@@ -2,6 +2,14 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
+  app: {
+    head: {
+      // Brand monogram, used by both the regular shop and "Modo simple".
+      link: [
+        { rel: 'icon', type: 'image/webp', href: '/simple-mode/logo-monograma.webp' }
+      ]
+    }
+  },
 
   modules: [
     '@nuxt/fonts',

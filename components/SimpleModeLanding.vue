@@ -1,6 +1,14 @@
 <template>
   <div class="simple-mode">
     <header class="site-header">
+      <nav class="language-switcher" :aria-label="$t('common.language')">
+        <button v-for="language in languages" :key="language.code" type="button" class="language-option"
+          :class="{ 'language-option--active': language.code === locale }" :lang="language.iso"
+          :title="language.name" :aria-label="language.name" :aria-pressed="language.code === locale"
+          @click="setLocale(language.code)">
+          {{ language.code.toUpperCase() }}
+        </button>
+      </nav>
       <img class="brand-logo" src="/simple-mode/logo-principal.webp" :alt="$t('simpleMode.logoAlt')" width="1200"
         height="1000">
       <h1 class="slogan">{{ $t('simpleMode.slogan') }}</h1>
@@ -48,8 +56,8 @@
 
       <div class="order-and-delivery">
         <div class="content-width">
-          <div v-if="simpleMode.orderUrl" class="order-action">
-            <a class="order-link" :href="simpleMode.orderUrl">
+          <div v-if="links.orderUrl" class="order-action">
+            <a class="order-link" :href="links.orderUrl">
               <span>{{ $t('simpleMode.order') }}</span>
               <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -90,7 +98,7 @@
                 <dl class="shipping-rates">
                   <div class="shipping-rate">
                     <dt>{{ $t('simpleMode.delivery.certified') }}</dt>
-                    <dd>6 €</dd>
+                    <dd>{{ $t('simpleMode.delivery.certifiedPrice') }}</dd>
                   </div>
                 </dl>
                 <aside class="free-shipping" :aria-label="$t('simpleMode.delivery.freeShippingLabel')">
@@ -114,10 +122,18 @@
 <script setup>
 // "Modo simple": single landing page approved by the client (catalogs, order
 // button, delivery info). Enabled from the Volpe's Closet WordPress plugin.
-const { t } = useI18n()
-const { simpleMode } = useSiteSettings()
+const { t, locale, locales, setLocale } = useI18n()
+const { getSimpleModeLinks } = useSiteSettings()
+
+// es-ES / en-GB / it-IT, from the locales declared in nuxt.config.ts.
+const languages = computed(() => locales.value.map(({ code, name, iso }) => ({ code, name, iso: iso || code })))
+const currentIso = computed(() => languages.value.find(language => language.code === locale.value)?.iso || locale.value)
+
+// Links for the current language; any left empty in WordPress use the Spanish ones.
+const links = computed(() => getSimpleModeLinks(locale.value))
 
 useHead({
+  htmlAttrs: { lang: currentIso },
   title: () => t('simpleMode.title'),
   meta: [
     { name: 'description', content: () => t('simpleMode.metaDescription') }
@@ -134,8 +150,8 @@ const pickupPoints = [
 
 // A catalog without a URL in WordPress is hidden rather than shown broken.
 const catalogs = computed(() => [
-  { key: 'jewelry', label: t('simpleMode.catalogs.jewelry'), url: simpleMode.value.catalogs?.jewelry },
-  { key: 'bags', label: t('simpleMode.catalogs.bags'), url: simpleMode.value.catalogs?.bags }
+  { key: 'jewelry', label: t('simpleMode.catalogs.jewelry'), url: links.value.catalogs.jewelry },
+  { key: 'bags', label: t('simpleMode.catalogs.bags'), url: links.value.catalogs.bags }
 ].filter(catalog => catalog.url))
 </script>
 
@@ -167,12 +183,52 @@ const catalogs = computed(() => [
 }
 
 .site-header {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   background: var(--color-white);
   padding: 5px var(--space-page) 19px;
+}
+
+.language-switcher {
+  position: absolute;
+  top: 14px;
+  right: var(--space-page);
+  display: flex;
+  align-items: center;
+}
+
+.language-option {
+  padding: 4px 8px;
+  background: none;
+  border: 0;
+  color: var(--color-dark-gray);
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: .08em;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.language-option + .language-option {
+  border-left: 1px solid var(--color-medium-gray);
+}
+
+.language-option:hover {
+  color: var(--color-black);
+}
+
+.language-option--active {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.language-option:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .brand-logo {
@@ -460,6 +516,13 @@ const catalogs = computed(() => [
     padding-bottom: 22px;
   }
 
+  /* On phones the switcher sits above the logo instead of overlapping it. */
+  .language-switcher {
+    position: static;
+    align-self: flex-end;
+    margin-right: -8px;
+  }
+
   .brand-logo {
     width: min(185px, 76%);
   }
@@ -513,7 +576,8 @@ const catalogs = computed(() => [
 @media (prefers-reduced-motion: reduce) {
 
   .catalog-link,
-  .order-link {
+  .order-link,
+  .language-option {
     transition: none;
   }
 }

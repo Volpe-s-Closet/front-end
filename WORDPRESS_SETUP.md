@@ -335,8 +335,12 @@ The `wordpress-plugin/volpes-closet` folder contains a small plugin that control
 3. Go to **Settings > Volpe's Closet**
 ### Settings
 - **Activar el modo simple**: turns the mode on or off
-- **Catálogo de joyería / Catálogo de bolsos**: URL of each catalog PDF (use "Elegir de la biblioteca" to pick a PDF uploaded to the Media Library). Empty means the button is hidden
-- **Enlace de «Haz tu pedido»**: defaults to the WhatsApp Business link. Empty means the button is hidden
+- **Español (idioma principal)**:
+  - **Catálogo de joyería / Catálogo de bolsos**: URL of each catalog PDF. "Subir o elegir PDF" opens the Media Library, where you can upload a new PDF or pick an existing one. Empty means the button is hidden
+  - **Enlace de «Haz tu pedido»**: defaults to the WhatsApp Business link. Empty means the button is hidden
+- **English (UK)** and **Italiano**: the same three links for visitors browsing in that language. All optional: any field left empty uses the Spanish link
+
+Large PDFs can exceed the hosting upload limit (shown in the Media Library as "Maximum upload file size"). If so, raise `upload_max_filesize` and `post_max_size` in the hosting PHP settings.
 ### How the front-end reads it
 - WordPress exposes `GET /wp-json/volpes-closet/v1/settings` (public, read-only)
 - Nuxt reads it through `GET /api/wordpress/site-settings`, cached for 60 seconds, so changes take up to a minute to show

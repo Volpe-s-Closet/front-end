@@ -1116,7 +1116,7 @@
     "paymentFailed": "Elaborazione del pagamento non riuscita. Riprova."
   },
   "simpleMode": {
-    "title": "Volpe’s Closet | Cataloghi di gioielli e borse",
+    "title": "Volpe’s Closet {'|'} Cataloghi di gioielli e borse",
     "metaDescription": "Scopri i cataloghi di gioielli e borse di Volpe’s Closet. Negozio 100% online a Santa Cruz de Tenerife, con spedizioni in tutta la Spagna.",
     "logoAlt": "Volpe’s Closet — Borse e accessori",
     "slogan": "Il tuo lusso di ogni giorno a prezzo di capriccio",
@@ -1136,6 +1136,7 @@
       "shippingTitle": "Spedizioni",
       "shippingIntro": "Spediamo anche in tutta la Spagna.",
       "certified": "Spedizione tracciata",
+      "certifiedPrice": "6 €",
       "freeShippingLabel": "Promozione spedizione gratuita",
       "freeShipping": "Spedizione gratuita",
       "freeShippingCondition": "Per ordini superiori a 50 €."
