@@ -5,10 +5,13 @@ export default defineNuxtConfig({
   app: {
     head: {
       // Brand monogram (cropped from public/simple-mode/logo-monograma.webp),
-      // used by both the regular shop and "Modo simple".
+      // used by both the regular shop and "Modo simple". Transparent background;
+      // the SVG turns white in dark browser themes, the .ico is the fallback
+      // (Safari). The Apple touch icon keeps its white background because iOS
+      // fills transparency with black.
       link: [
-        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
-        { rel: 'icon', href: '/favicon.ico', sizes: 'any' },
+        { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' }
       ]
     }
