@@ -1127,6 +1127,13 @@
       "jewelry": "Jewellery catalogue",
       "bags": "Handbag catalogue"
     },
+    "viewer": {
+      "download": "Download",
+      "enterFullscreen": "Full screen",
+      "exitFullscreen": "Exit full screen",
+      "close": "Close",
+      "loading": "Loading catalogue…"
+    },
     "order": "Place your order",
     "delivery": {
       "title": "Delivery and shipping",

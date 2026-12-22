@@ -32,7 +32,7 @@
           <nav class="catalog-grid" :class="{ 'catalog-grid--single': catalogs.length === 1 }"
             :aria-label="$t('simpleMode.catalogs.navLabel')">
             <a v-for="catalog in catalogs" :key="catalog.key" class="catalog-link" :href="catalog.url"
-              target="_blank" rel="noopener noreferrer">
+              target="_blank" rel="noopener noreferrer" @click="viewCatalog($event, catalog)">
               <span class="catalog-icon" aria-hidden="true">
                 <svg v-if="catalog.key === 'jewelry'" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
@@ -116,6 +116,8 @@
       <img class="brand-monogram" src="/simple-mode/logo-monograma.webp" alt="Volpe’s Closet" width="1200"
         height="1000">
     </footer>
+
+    <CatalogViewerModal :catalog="activeCatalog" @close="activeCatalog = null" />
   </div>
 </template>
 
@@ -153,6 +155,18 @@ const catalogs = computed(() => [
   { key: 'jewelry', label: t('simpleMode.catalogs.jewelry'), url: links.value.catalogs.jewelry },
   { key: 'bags', label: t('simpleMode.catalogs.bags'), url: links.value.catalogs.bags }
 ].filter(catalog => catalog.url))
+
+// Catalogs open in CatalogViewerModal. The link still opens the PDF in a new
+// tab on Ctrl/Cmd/Shift-click, and on browsers that can't show PDFs inside the
+// page (e.g. Chrome on Android, which reports pdfViewerEnabled = false).
+const activeCatalog = ref(null)
+
+function viewCatalog(event, catalog) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  if (navigator.pdfViewerEnabled === false) return
+  event.preventDefault()
+  activeCatalog.value = { label: catalog.label, url: catalog.url }
+}
 </script>
 
 <style scoped>

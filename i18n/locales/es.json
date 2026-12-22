@@ -1127,6 +1127,13 @@
       "jewelry": "Catálogo de joyería",
       "bags": "Catálogo de bolsos"
     },
+    "viewer": {
+      "download": "Descargar",
+      "enterFullscreen": "Pantalla completa",
+      "exitFullscreen": "Salir de pantalla completa",
+      "close": "Cerrar",
+      "loading": "Cargando catálogo…"
+    },
     "order": "Haz tu pedido",
     "delivery": {
       "title": "Entregas y envíos",
