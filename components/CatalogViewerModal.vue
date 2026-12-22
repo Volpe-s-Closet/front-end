@@ -40,8 +40,15 @@
 
         <div class="viewer-body">
           <!-- Sits behind the iframe and is covered once the PDF viewer paints. -->
-          <p class="viewer-loading">{{ $t('simpleMode.viewer.loading') }}</p>
-          <iframe class="viewer-frame" :src="catalog.url" :title="catalog.label" />
+          <template v-if="hasNativePdfViewer">
+            <!-- Behind the iframe until the browser's viewer covers it. -->
+            <div v-if="!frameLoaded" class="viewer-loading" role="status">
+              <CatalogLoadingSpinner />
+              <span>{{ $t('simpleMode.viewer.loading') }}</span>
+            </div>
+            <iframe class="viewer-frame" :src="catalog.url" :title="catalog.label" @load="frameLoaded = true" />
+          </template>
+          <CatalogPdfPages v-else :src="proxyUrl(catalog.url)" />
         </div>
       </div>
     </Transition>
@@ -50,8 +57,10 @@
 
 <script setup>
 // Full-screen viewer for the "Modo simple" catalog PDFs. The PDF is shown with
-// the browser's built-in viewer in an iframe; the header adds download,
-// full-screen and close buttons.
+// the browser's built-in viewer in an iframe, or drawn with pdf.js
+// (CatalogPdfPages) where that viewer doesn't work inside a page: Chrome on
+// Android and iPhone/iPad (see useCatalogPdf).
+// The header adds download, full-screen and close buttons.
 const props = defineProps({
   // { label, url } of the catalog to show, or null when closed.
   catalog: { type: Object, default: null }
@@ -59,31 +68,25 @@ const props = defineProps({
 const emit = defineEmits(['close'])
 
 const { t } = useI18n()
-const { siteUrl } = useRuntimeConfig().public
+const { proxyUrl, hasUsableNativeViewer } = useCatalogPdf()
 
 const titleId = useId()
 const dialog = ref(null)
 const closeButton = ref(null)
 const canFullscreen = ref(false)
 const isFullscreen = ref(false)
+const hasNativePdfViewer = ref(true)
+const frameLoaded = ref(false)
 
 const fullscreenLabel = computed(() =>
   t(isFullscreen.value ? 'simpleMode.viewer.exitFullscreen' : 'simpleMode.viewer.enterFullscreen'))
 
 // PDFs from the WordPress media library go through our server so they download
-// instead of opening (see server/api/wordpress/catalog-download.get.js). Any
-// other link is used as is and the browser decides what to do with it.
+// instead of opening. Any other link is used as is and the browser decides
+// what to do with it.
 const downloadUrl = computed(() => {
   const url = props.catalog?.url
-  if (!url) return ''
-  try {
-    if (siteUrl && new URL(url).origin === new URL(siteUrl).origin) {
-      return `/api/wordpress/catalog-download?url=${encodeURIComponent(url)}`
-    }
-  } catch {
-    // Fall through to the direct link.
-  }
-  return url
+  return proxyUrl(url, { download: true }) || url || ''
 })
 
 function close() {
@@ -118,6 +121,7 @@ let previousFocus = null
 let previousOverflow = ''
 
 function onOpen() {
+  frameLoaded.value = false
   previousFocus = document.activeElement
   previousOverflow = document.documentElement.style.overflow
   document.documentElement.style.overflow = 'hidden'
@@ -143,6 +147,7 @@ function onClose() {
 onMounted(() => {
   // Not available on iPhone, where the button is hidden.
   canFullscreen.value = document.fullscreenEnabled === true
+  hasNativePdfViewer.value = hasUsableNativeViewer()
 })
 
 watch(() => !!props.catalog, (open, wasOpen) => {
@@ -250,14 +255,29 @@ onBeforeUnmount(() => {
   min-height: 0;
 }
 
+/* Same look as the loading state in CatalogPdfPages. */
 .viewer-loading {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
   color: var(--color-white);
-  font-size: 14px;
-  letter-spacing: .02em;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-style: italic;
+  letter-spacing: .01em;
+  text-align: center;
+  animation: viewer-loading-in 300ms 150ms ease both;
+}
+
+@keyframes viewer-loading-in {
+  from {
+    opacity: 0;
+  }
 }
 
 .viewer-frame {
@@ -300,6 +320,10 @@ onBeforeUnmount(() => {
   .catalog-viewer-enter-active,
   .catalog-viewer-leave-active {
     transition: none;
+  }
+
+  .viewer-loading {
+    animation: none;
   }
 }
 </style>

@@ -157,13 +157,15 @@ const catalogs = computed(() => [
 ].filter(catalog => catalog.url))
 
 // Catalogs open in CatalogViewerModal. The link still opens the PDF in a new
-// tab on Ctrl/Cmd/Shift-click, and on browsers that can't show PDFs inside the
-// page (e.g. Chrome on Android, which reports pdfViewerEnabled = false).
+// tab on Ctrl/Cmd/Shift-click, and when the modal would need pdf.js (phones,
+// see useCatalogPdf) but the PDF isn't in the WordPress media library, since
+// pdf.js can only read it from there.
+const { proxyUrl, hasUsableNativeViewer } = useCatalogPdf()
 const activeCatalog = ref(null)
 
 function viewCatalog(event, catalog) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-  if (navigator.pdfViewerEnabled === false) return
+  if (!hasUsableNativeViewer() && !proxyUrl(catalog.url)) return
   event.preventDefault()
   activeCatalog.value = { label: catalog.label, url: catalog.url }
 }

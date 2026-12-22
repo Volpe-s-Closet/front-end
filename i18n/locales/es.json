@@ -1132,7 +1132,8 @@
       "enterFullscreen": "Pantalla completa",
       "exitFullscreen": "Salir de pantalla completa",
       "close": "Cerrar",
-      "loading": "Cargando catálogo…"
+      "loading": "Cargando catálogo…",
+      "error": "No se ha podido cargar el catálogo."
     },
     "order": "Haz tu pedido",
     "delivery": {

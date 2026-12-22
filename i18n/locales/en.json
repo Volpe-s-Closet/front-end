@@ -1132,7 +1132,8 @@
       "enterFullscreen": "Full screen",
       "exitFullscreen": "Exit full screen",
       "close": "Close",
-      "loading": "Loading catalogue…"
+      "loading": "Loading catalogue…",
+      "error": "The catalogue couldn’t be loaded."
     },
     "order": "Place your order",
     "delivery": {

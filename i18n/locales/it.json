@@ -1132,7 +1132,8 @@
       "enterFullscreen": "Schermo intero",
       "exitFullscreen": "Esci da schermo intero",
       "close": "Chiudi",
-      "loading": "Caricamento del catalogo…"
+      "loading": "Caricamento del catalogo…",
+      "error": "Impossibile caricare il catalogo."
     },
     "order": "Fai il tuo ordine",
     "delivery": {
